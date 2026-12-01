@@ -326,8 +326,11 @@ class RingExtendedSensor(CoordinatorEntity, SensorEntity):
     @property
     def name(self) -> str:
         """Return the name with category prefix."""
-        # Get the base name from translation or key
-        base_name = self.entity_description.key.replace("_", " ").title()
+        # display_name if the description sets one, else derived from the key
+        base_name = (
+            self.entity_description.display_name
+            or self.entity_description.key.replace("_", " ").title()
+        )
         return f"{self._category_prefix}: {base_name}"
 
     @property

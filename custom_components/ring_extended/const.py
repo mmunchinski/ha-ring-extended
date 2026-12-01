@@ -221,6 +221,9 @@ class RingExtendedSensorDescription(SensorEntityDescription):
     # Extra API paths this sensor accounts for, so the diagnostics coverage
     # check does not report them as uncovered (e.g. a fallback source path).
     covers: tuple[str, ...] = ()
+    # Display name after the category prefix. Without it the name comes from the
+    # key (battery_charging -> "Battery Charging"); strings.json is not used.
+    display_name: str | None = None
 
     def get_value(self, attrs: dict) -> Any:
         """Get the sensor value from device attributes."""
@@ -664,10 +667,12 @@ POWER_SENSORS: tuple[RingExtendedSensorDescription, ...] = (
     ),
     # health.batteries[0].battery_charging: despite the name, this is true while a
     # solar panel or charger is attached, not only while charging (it stays true
-    # all night). Shown as "Solar/Charger Attached"; the key keeps entity IDs stable.
+    # all night). display_name shows it as "Solar/Charger Attached"; the key keeps
+    # entity IDs stable.
     RingExtendedSensorDescription(
         key="battery_charging",
         translation_key="battery_charging",
+        display_name="Solar/Charger Attached",
         category="power",
         attr_path="health.batteries.0.battery_charging",
         value_fn=lambda attrs: _installed_battery(attrs, "battery_charging"),

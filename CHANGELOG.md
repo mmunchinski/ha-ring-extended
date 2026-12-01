@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.11.13
+
+Make the v1.11.11 rename actually show: the sensor is now named **Power: Solar/Charger Attached**.
+
+- v1.11.11 changed the name only in `strings.json`, but Ring Extended builds every entity name as `<category prefix>: <key in title case>` and doesn't use those translations, so the sensor kept showing "Power: Battery Charging".
+- Sensor descriptions gain an optional `display_name`, used in place of the key-derived part of the name. Only `battery_charging` sets it; every other name is unchanged.
+- Key, unique ID and entity IDs stay the same. Takes effect after updating and restarting Home Assistant.
+
+## v1.11.12
+
+Published by mistake: its tag points at the v1.11.11 code, so it changes nothing. Use v1.11.13.
+
 ## v1.11.11
 
 Rename the v1.11.10 `battery_charging` sensor to **Solar/Charger Attached**.
