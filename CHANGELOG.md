@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.12.0
+
+Remove nine sensors that only repeated another Ring Extended sensor. **Their entities are deleted when this version first starts**; anything that uses one should switch to the sensor on the right.
+
+| Removed | Use instead |
+|---|---|
+| Health: Average Signal Strength, Health: Latest Signal Strength | Health: Rssi |
+| Health: Average Signal Category, Health: Latest Signal Category | Health: Rssi Category |
+| Firmware: Firmware Version Root, Health: Firmware Status | Firmware: Firmware Version Status |
+| Health: Alert Ota Status | Firmware: Ota Status |
+| Power: Ext Power State Root | Power: Ext Power State |
+| Power: Battery Life | Power: Battery Percentage |
+
+- On the 22 devices checked on 2026-12-20, each removed sensor read the same as its replacement on every device that has both.
+- The API fields behind them are now listed under the sensors that stay, so the coverage check in diagnostics doesn't report them as missing.
+- No other sensor changes.
+
 ## v1.11.13
 
 Make the v1.11.11 rename actually show: the sensor is now named **Power: Solar/Charger Attached**.

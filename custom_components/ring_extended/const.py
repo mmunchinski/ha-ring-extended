@@ -248,6 +248,10 @@ HEALTH_SENSORS: tuple[RingExtendedSensorDescription, ...] = (
         state_class=SensorStateClass.MEASUREMENT,
         category="health",
         attr_path="health.rssi",
+        covers=(
+            "health.average_signal_strength",
+            "health.latest_signal_strength",
+        ),
         entity_registry_enabled_default=True,
     ),
     RingExtendedSensorDescription(
@@ -255,36 +259,10 @@ HEALTH_SENSORS: tuple[RingExtendedSensorDescription, ...] = (
         translation_key="rssi_category",
         category="health",
         attr_path="health.rssi_category",
-    ),
-    RingExtendedSensorDescription(
-        key="average_signal_strength",
-        translation_key="average_signal_strength",
-        native_unit_of_measurement=SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
-        device_class=SensorDeviceClass.SIGNAL_STRENGTH,
-        state_class=SensorStateClass.MEASUREMENT,
-        category="health",
-        attr_path="health.average_signal_strength",
-    ),
-    RingExtendedSensorDescription(
-        key="average_signal_category",
-        translation_key="average_signal_category",
-        category="health",
-        attr_path="health.average_signal_category",
-    ),
-    RingExtendedSensorDescription(
-        key="latest_signal_strength",
-        translation_key="latest_signal_strength",
-        native_unit_of_measurement=SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
-        device_class=SensorDeviceClass.SIGNAL_STRENGTH,
-        state_class=SensorStateClass.MEASUREMENT,
-        category="health",
-        attr_path="health.latest_signal_strength",
-    ),
-    RingExtendedSensorDescription(
-        key="latest_signal_category",
-        translation_key="latest_signal_category",
-        category="health",
-        attr_path="health.latest_signal_category",
+        covers=(
+            "health.average_signal_category",
+            "health.latest_signal_category",
+        ),
     ),
     RingExtendedSensorDescription(
         key="connected",
@@ -498,22 +476,10 @@ HEALTH_SENSORS: tuple[RingExtendedSensorDescription, ...] = (
         attr_path="health.updated_at",
     ),
     RingExtendedSensorDescription(
-        key="firmware_status",
-        translation_key="firmware_status",
-        category="health",
-        attr_path="health.firmware",
-    ),
-    RingExtendedSensorDescription(
         key="alert_connection",
         translation_key="alert_connection",
         category="health",
         attr_path="alerts.connection",
-    ),
-    RingExtendedSensorDescription(
-        key="alert_ota_status",
-        translation_key="alert_ota_status",
-        category="health",
-        attr_path="alerts.ota_status",
     ),
     RingExtendedSensorDescription(
         key="alert_privacy_cover_enabled",
@@ -584,7 +550,7 @@ POWER_SENSORS: tuple[RingExtendedSensorDescription, ...] = (
         state_class=SensorStateClass.MEASUREMENT,
         category="power",
         attr_path="health.battery_percentage",
-        covers=("health.batteries.0.battery_percentage",),
+        covers=("health.batteries.0.battery_percentage", "battery_life"),
         value_fn=lambda attrs: _battery_field(attrs, "battery_percentage"),
         available_fn=lambda attrs: _battery_field(attrs, "battery_percentage") is not None,
     ),
@@ -745,6 +711,7 @@ POWER_SENSORS: tuple[RingExtendedSensorDescription, ...] = (
         translation_key="ext_power_state",
         category="power",
         attr_path="health.ext_power_state",
+        covers=("ext_power_state",),
     ),
     RingExtendedSensorDescription(
         key="run_mode",
@@ -757,21 +724,6 @@ POWER_SENSORS: tuple[RingExtendedSensorDescription, ...] = (
         translation_key="pref_run_mode",
         category="power",
         attr_path="health.pref_run_mode",
-    ),
-    RingExtendedSensorDescription(
-        key="battery_life",
-        translation_key="battery_life",
-        native_unit_of_measurement=PERCENTAGE,
-        device_class=SensorDeviceClass.BATTERY,
-        state_class=SensorStateClass.MEASUREMENT,
-        category="power",
-        attr_path="battery_life",
-    ),
-    RingExtendedSensorDescription(
-        key="ext_power_state_root",
-        translation_key="ext_power_state_root",
-        category="power",
-        attr_path="ext_power_state",
     ),
     RingExtendedSensorDescription(
         key="external_connection",
@@ -800,12 +752,17 @@ FIRMWARE_SENSORS: tuple[RingExtendedSensorDescription, ...] = (
         translation_key="firmware_version_status",
         category="firmware",
         attr_path="health.firmware_version_status",
+        covers=(
+            "health.firmware",
+            "firmware_version",
+        ),
     ),
     RingExtendedSensorDescription(
         key="ota_status",
         translation_key="ota_status",
         category="firmware",
         attr_path="health.ota_status",
+        covers=("alerts.ota_status",),
     ),
     RingExtendedSensorDescription(
         key="firmware_avg_bitrate",
@@ -815,12 +772,6 @@ FIRMWARE_SENSORS: tuple[RingExtendedSensorDescription, ...] = (
         category="firmware",
         attr_path="health.firmware_avg_bitrate",
         value_fn=lambda attrs: _safe_int(get_nested(attrs, "health.firmware_avg_bitrate")),
-    ),
-    RingExtendedSensorDescription(
-        key="firmware_version_root",
-        translation_key="firmware_version_root",
-        category="firmware",
-        attr_path="firmware_version",
     ),
 )
 

@@ -105,12 +105,6 @@
       "animal_detection_eligible": {
         "name": "Animal Detection Eligible"
       },
-      "average_signal_category": {
-        "name": "Average Signal Category"
-      },
-      "average_signal_strength": {
-        "name": "Average Signal Strength"
-      },
       "auto_motion_sensitivity_enabled": {
         "name": "Auto Motion Sensitivity Enabled"
       },
@@ -122,9 +116,6 @@
       },
       "battery_error": {
         "name": "Battery Error"
-      },
-      "battery_life": {
-        "name": "Battery Life"
       },
       "battery_percentage": {
         "name": "Battery Percentage"
@@ -270,9 +261,6 @@
       "ext_power_state": {
         "name": "Ext Power State"
       },
-      "ext_power_state_root": {
-        "name": "Ext Power State Root"
-      },
       "extended_live_view": {
         "name": "Extended Live View"
       },
@@ -287,9 +275,6 @@
       },
       "fast_ping_hop1_score": {
         "name": "Fast Ping Hop1 Score"
-      },
-      "firmware_status": {
-        "name": "Firmware Status"
       },
       "firmware_avg_bitrate": {
         "name": "Firmware Avg Bitrate"
@@ -335,12 +320,6 @@
       },
       "is_sidewalk_gateway": {
         "name": "Is Sidewalk Gateway"
-      },
-      "latest_signal_category": {
-        "name": "Latest Signal Category"
-      },
-      "latest_signal_strength": {
-        "name": "Latest Signal Strength"
       },
       "last_update_time": {
         "name": "Last Update Time"
@@ -1118,9 +1097,6 @@
       },
       "alert_connection": {
         "name": "Alert Connection"
-      },
-      "alert_ota_status": {
-        "name": "Alert OTA Status"
       },
       "alert_rssi": {
         "name": "Alert Wi-Fi Signal"

@@ -183,7 +183,7 @@ async def async_setup_entry(
 
     # Fields can appear after setup. In particular the base ring coordinator's
     # first refresh runs before any entity subscribes, so it skips the health
-    # endpoint and every _health_attrs-only field (latest_signal_strength,
+    # endpoint and every _health_attrs-only field (packet_loss_strength,
     # updated_at, ...) is absent at setup and only arrives a refresh later.
     # Conditional fields (battery/RSSI alerts) likewise appear at runtime.
     # Add any sensor that has become available since setup.
